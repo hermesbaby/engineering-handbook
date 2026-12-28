@@ -30,7 +30,7 @@ jobs:
         run: |
           .venv/bin/sphinx-build -M html docs docs/_build -W --keep-going
           .venv/bin/sphinx-build -M tracey docs docs/_build -W --keep-going
-          .venv/bin/python tools/check_model.py docs/_build/tracey/project.tracey.json
+          .venv/bin/python tools/check_model.py docs/_build/tracey/index.tracey.json
           .venv/bin/python -m unittest discover -s tests
           .venv/bin/python tools/check_destinations.py --directory docs/_build/html
       - name: Install vector and PDF toolchain
@@ -128,7 +128,7 @@ jobs:
           .venv/bin/sphinx-build -M html docs docs/_build -W --keep-going
           # Independently inspect the remote branch, not the local cache.
           git fetch origin refs/heads/inventory
-          git show FETCH_HEAD:.tracey/snapshots/engineering-handbook/main/project.tracey.json > docs/_build/published.json
+          git show FETCH_HEAD:.tracey/snapshots/engineering-handbook/main/index.tracey.json > docs/_build/published.json
           .venv/bin/python - <<'PYCODE'
           import os
           from pathlib import Path
@@ -136,6 +136,6 @@ jobs:
           d = load(Path("docs/_build/published.json"))
           assert d["purpose"] == "inventory" and d["validity"] == "valid"
           assert d["selection"]["complete"] and not d["selection"].get("externalProjects")
-          assert {a["identity"]["id"] for a in d["artifacts"]} == {"HB-001", "HB-002", "HB-003"}
+          assert {a["identity"]["id"] for a in d["items"]} == {"HB-001", "HB-002", "HB-003"}
           assert os.environ["GITHUB_SHA"] in {v["revisionId"] for v in d["versionControlProvenance"]}
           PYCODE

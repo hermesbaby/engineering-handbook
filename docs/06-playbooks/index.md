@@ -4,7 +4,7 @@ Playbooks define repeatable courses of action. A playbook may contain mandatory 
 
 ## Development increment
 
-Trigger: an approved need, change or defect. Inputs: current specification baseline, acceptance criteria, risk and open findings. The implementer assesses the affected artifacts, specifies observable behavior and tests, evaluates significant uncertainty, applies test-driven implementation and verifies actual outputs. Obtain product-owner agreement for altered observable behavior or scope. Correct discoveries at their origin; do not make a test green by hiding a contradiction. Record coherent commits, applicable checks and status. Complete the applicable Definition of Done before integration.
+Trigger: an approved need, change or defect. Inputs: current specification baseline, acceptance criteria, risk and open findings. The implementer assesses the affected work products, specifies observable behavior and tests, evaluates significant uncertainty, applies test-driven implementation and verifies actual outputs. Obtain product-owner agreement for altered observable behavior or scope. Correct discoveries at their origin; do not make a test green by hiding a contradiction. Record coherent commits, applicable checks and status. Complete the applicable Definition of Done before integration.
 
 ## Feasibility experiment
 
