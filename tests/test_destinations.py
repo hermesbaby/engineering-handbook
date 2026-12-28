@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.check_destinations import DESTINATIONS, check_local
+from tools.check_destinations import DESTINATIONS, check_local, check_revision
 
 
 class DestinationTests(unittest.TestCase):
@@ -32,6 +32,12 @@ class DestinationTests(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 check_local(root)
+
+    def test_expected_revision(self):
+        revision = "a" * 40
+        check_revision(f'{{"revision": "{revision}"}}', revision)
+        with self.assertRaises(ValueError):
+            check_revision('{"revision": "stale"}', revision)
 
     def test_missing_page(self):
         with tempfile.TemporaryDirectory() as directory:

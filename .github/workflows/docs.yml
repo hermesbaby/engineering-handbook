@@ -6,6 +6,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# Prevent a stale, slow run of the same ref from superseding a newer build.
+concurrency:
+  group: handbook-docs-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -47,6 +51,11 @@ jobs:
             docs/_build/tracey
             docs/_build/latex/engineering-handbook.pdf
 
+      - name: Stamp the verified source revision
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf '{"revision":"%s"}\n' "$GITHUB_SHA" > docs/_build/html/source-revision.json
+
       - name: Package verified HTML for Pages
         uses: actions/upload-pages-artifact@v3
         with:
@@ -76,7 +85,7 @@ jobs:
       - name: Verify public handbook destination URIs
         env:
           PUBLIC_URL: ${{ steps.deployment.outputs.page_url }}
-        run: python3 tools/check_destinations.py --public "$PUBLIC_URL"
+        run: python3 tools/check_destinations.py --public "$PUBLIC_URL" --revision "$GITHUB_SHA"
 
   initialize-inventory:
     # Explicit, temporary administrative setup during WP-22 only. Normal

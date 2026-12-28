@@ -19,7 +19,6 @@ uv run --no-project sphinx-build -M latexpdf docs docs/_build -W --keep-going
 
 Record review and CI evidence before integrating. Do not tag or publish a Tracey release.
 
-
 ## Public HTML deployment
 
-Configure the repository's GitHub Pages build source as GitHub Actions once. The normal workflow packages verified HTML and deploys only on the main branch after both HTML and PDF verification. It checks the resulting public URL and actual artifact anchors, including the three shared engineering identities. The inventory publisher writes its independent orphan branch; the Pages job does not write an inventory. The site can also be redeployed by manually dispatching the Documentation workflow on main.
+Configure the repository's GitHub Pages build source as GitHub Actions once. The normal workflow packages verified HTML and deploys only on the main branch after both HTML and PDF verification. It checks the resulting public URL and actual artifact anchors, including the three shared engineering identities, and verifies the source revision stamp on the public site. The inventory publisher writes its independent orphan branch; the Pages job does not write an inventory. The site can also be redeployed by manually dispatching the Documentation workflow on main.
