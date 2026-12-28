@@ -3,6 +3,7 @@ on:
   push:
     branches-ignore: [inventory]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -26,6 +27,8 @@ jobs:
           .venv/bin/sphinx-build -M html docs docs/_build -W --keep-going
           .venv/bin/sphinx-build -M tracey docs docs/_build -W --keep-going
           .venv/bin/python tools/check_model.py docs/_build/tracey/project.tracey.json
+          .venv/bin/python -m unittest discover -s tests
+          .venv/bin/python tools/check_destinations.py --directory docs/_build/html
       - name: Install vector and PDF toolchain
         run: |
           sudo apt-get update
@@ -43,6 +46,37 @@ jobs:
             docs/_build/html
             docs/_build/tracey
             docs/_build/latex/engineering-handbook.pdf
+
+      - name: Package verified HTML for Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/_build/html
+
+  deploy-pages:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: handbook-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Verify public handbook destination URIs
+        env:
+          PUBLIC_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python3 tools/check_destinations.py --public "$PUBLIC_URL"
 
   initialize-inventory:
     # Explicit, temporary administrative setup during WP-22 only. Normal
