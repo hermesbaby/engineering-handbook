@@ -61,8 +61,16 @@ jobs:
         with:
           path: docs/_build/html
 
+      - name: Report outstanding administrative setup
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.has_pages != true
+        run: echo "::warning::GitHub Pages is not enabled; HTML is verified, but public deployment and destination acceptance remain pending."
+
   deploy-pages:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    # First-time site enablement is administrative. A main push to an
+    # unconfigured repository verifies and packages the documentation but
+    # does not pretend that deployment passed; a manual dispatch explicitly
+    # attempts deployment after Pages has been enabled.
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.repository.has_pages == true) || github.event_name == 'workflow_dispatch')
     needs: verify
     runs-on: ubuntu-latest
     permissions:
