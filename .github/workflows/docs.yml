@@ -1,0 +1,45 @@
+name: Documentation
+on:
+  push:
+    branches-ignore: [inventory]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+      - run: |
+          uv venv
+          uv pip install -r requirements.txt
+      - name: Strict HTML and independent trace model
+        run: |
+          .venv/bin/sphinx-build -M html docs docs/_build -W --keep-going
+          .venv/bin/sphinx-build -M tracey docs docs/_build -W --keep-going
+          .venv/bin/python tools/check_model.py docs/_build/tracey/project.tracey.json
+      - name: Install vector and PDF toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends inkscape
+          bash .github/scripts/setup-tinytex.sh
+      - name: Strict compiled PDF
+        run: |
+          .venv/bin/sphinx-build -M latexpdf docs docs/_build -W --keep-going
+          test -s docs/_build/latex/engineering-handbook.pdf
+          if grep -F 'Overfull \\vbox' docs/_build/latex/engineering-handbook.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: handbook-documentation
+          path: |
+            docs/_build/html
+            docs/_build/tracey
+            docs/_build/latex/engineering-handbook.pdf
