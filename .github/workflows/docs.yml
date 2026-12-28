@@ -35,7 +35,7 @@ jobs:
         run: |
           .venv/bin/sphinx-build -M latexpdf docs docs/_build -W --keep-going
           test -s docs/_build/latex/engineering-handbook.pdf
-          if grep -F 'Overfull \\vbox' docs/_build/latex/engineering-handbook.log; then exit 1; fi
+          if grep -F -e 'Overfull \vbox' -e 'Overfull \hbox' docs/_build/latex/engineering-handbook.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
           name: handbook-documentation
@@ -43,3 +43,80 @@ jobs:
             docs/_build/html
             docs/_build/tracey
             docs/_build/latex/engineering-handbook.pdf
+
+  initialize-inventory:
+    # Explicit, temporary administrative setup during WP-22 only. Normal
+    # publication never initializes a missing branch.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/wp22-handbook'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialize orphan inventory once
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin refs/heads/inventory; then
+            echo "Inventory branch exists; preserving it."
+            exit 0
+          else
+            test "$?" -eq 2
+          fi
+          git config user.name "engineering-handbook inventory"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          tree=$(git mktree </dev/null)
+          commit=$(printf 'Initialize independent inventory branch\n' | git commit-tree "$tree")
+          git push --force-with-lease=refs/heads/inventory: origin "$commit:refs/heads/inventory"
+  publish-inventory:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+      - run: |
+          uv venv
+          uv pip install -r requirements.txt
+      - name: Publish independently to the preinitialized orphan branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HANDBOOK_INVENTORY: https://github.com/hermesbaby/engineering-handbook.git@inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          askpass="$RUNNER_TEMP/handbook-askpass"
+          cat >"$askpass" <<'SH'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf 'x-access-token\n' ;;
+            *) printf '%s\n' "$GH_TOKEN" ;;
+          esac
+          SH
+          chmod 700 "$askpass"
+          export GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0
+          trap 'rm -f "$askpass"' EXIT
+          git ls-remote --exit-code --heads origin refs/heads/inventory
+          .venv/bin/sphinx-build -M html docs docs/_build -W --keep-going
+          # Independently inspect the remote branch, not the local cache.
+          git fetch origin refs/heads/inventory
+          git show FETCH_HEAD:.tracey/snapshots/engineering-handbook/main/project.tracey.json > docs/_build/published.json
+          .venv/bin/python - <<'PYCODE'
+          import os
+          from pathlib import Path
+          from sphinx_tracey.tif import load
+          d = load(Path("docs/_build/published.json"))
+          assert d["purpose"] == "inventory" and d["validity"] == "valid"
+          assert d["selection"]["complete"] and not d["selection"].get("externalProjects")
+          assert {a["identity"]["id"] for a in d["artifacts"]} == {"HB-001", "HB-002", "HB-003"}
+          assert os.environ["GITHUB_SHA"] in {v["revisionId"] for v in d["versionControlProvenance"]}
+          PYCODE
