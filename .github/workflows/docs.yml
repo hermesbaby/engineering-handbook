@@ -61,16 +61,9 @@ jobs:
         with:
           path: docs/_build/html
 
-      - name: Report outstanding administrative setup
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.has_pages != true
-        run: echo "::warning::GitHub Pages is not enabled; HTML is verified, but public deployment and destination acceptance remain pending."
-
   deploy-pages:
-    # First-time site enablement is administrative. A main push to an
-    # unconfigured repository verifies and packages the documentation but
-    # does not pretend that deployment passed; a manual dispatch explicitly
-    # attempts deployment after Pages has been enabled.
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.repository.has_pages == true) || github.event_name == 'workflow_dispatch')
+    # Pages is an operational prerequisite: every main build must deploy.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: verify
     runs-on: ubuntu-latest
     permissions:
@@ -95,31 +88,6 @@ jobs:
           PUBLIC_URL: ${{ steps.deployment.outputs.page_url }}
         run: python3 tools/check_destinations.py --public "$PUBLIC_URL" --revision "$GITHUB_SHA"
 
-  initialize-inventory:
-    # Explicit, temporary administrative setup during WP-22 only. Normal
-    # publication never initializes a missing branch.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/wp22-handbook'
-    needs: verify
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - name: Initialize orphan inventory once
-        shell: bash
-        run: |
-          set -euo pipefail
-          if git ls-remote --exit-code --heads origin refs/heads/inventory; then
-            echo "Inventory branch exists; preserving it."
-            exit 0
-          else
-            test "$?" -eq 2
-          fi
-          git config user.name "engineering-handbook inventory"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          tree=$(git mktree </dev/null)
-          commit=$(printf 'Initialize independent inventory branch\n' | git commit-tree "$tree")
-          git push --force-with-lease=refs/heads/inventory: origin "$commit:refs/heads/inventory"
   publish-inventory:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: verify
