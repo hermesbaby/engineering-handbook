@@ -3,8 +3,13 @@ on:
   push:
     branches-ignore: [inventory]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+# Prevent a stale, slow run of the same ref from superseding a newer build.
+concurrency:
+  group: handbook-docs-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -26,6 +31,8 @@ jobs:
           .venv/bin/sphinx-build -M html docs docs/_build -W --keep-going
           .venv/bin/sphinx-build -M tracey docs docs/_build -W --keep-going
           .venv/bin/python tools/check_model.py docs/_build/tracey/project.tracey.json
+          .venv/bin/python -m unittest discover -s tests
+          .venv/bin/python tools/check_destinations.py --directory docs/_build/html
       - name: Install vector and PDF toolchain
         run: |
           sudo apt-get update
@@ -43,6 +50,50 @@ jobs:
             docs/_build/html
             docs/_build/tracey
             docs/_build/latex/engineering-handbook.pdf
+
+      - name: Stamp the verified source revision
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf '{"revision":"%s"}\n' "$GITHUB_SHA" > docs/_build/html/source-revision.json
+
+      - name: Package verified HTML for Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/_build/html
+
+      - name: Report outstanding administrative setup
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.has_pages != true
+        run: echo "::warning::GitHub Pages is not enabled; HTML is verified, but public deployment and destination acceptance remain pending."
+
+  deploy-pages:
+    # First-time site enablement is administrative. A main push to an
+    # unconfigured repository verifies and packages the documentation but
+    # does not pretend that deployment passed; a manual dispatch explicitly
+    # attempts deployment after Pages has been enabled.
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.repository.has_pages == true) || github.event_name == 'workflow_dispatch')
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: handbook-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Verify public handbook destination URIs
+        env:
+          PUBLIC_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python3 tools/check_destinations.py --public "$PUBLIC_URL" --revision "$GITHUB_SHA"
 
   initialize-inventory:
     # Explicit, temporary administrative setup during WP-22 only. Normal
