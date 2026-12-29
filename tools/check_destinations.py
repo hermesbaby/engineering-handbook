@@ -68,12 +68,39 @@ def verify_url(url, check):
             time.sleep(5)
 
 
+def check_index(text, revision):
+    """Check that the public index represents the same verified source revision."""
+    index = json.loads(text)
+    assert index["format"] == "tracey-interchange"
+    assert index["purpose"] == "inventory"
+    assert index["validity"] == "valid" and index["selection"]["complete"]
+    assert index["contentProfile"] == "reference-only"
+    assert index["project"]["id"] == "engineering-handbook"
+    assert {item["identity"]["id"] for item in index["items"]} == {
+        "HB-001",
+        "HB-002",
+        "HB-003",
+    }
+    assert {entry["revisionId"] for entry in index["versionControlProvenance"]} == {
+        revision
+    }
+    assert {entry["uri"] for entry in index["destinations"]} == {
+        urljoin(PUBLIC_BASE, path) + "#" + anchor
+        for path, anchors in DESTINATIONS.items()
+        for anchor in anchors
+    }
+
+
 def check_public(base, revision):
     if base.rstrip("/") + "/" != PUBLIC_BASE:
         msg = f"Unexpected deployment URL: {base}"
         raise ValueError(msg)
     stamp = urljoin(PUBLIC_BASE, "source-revision.json")
     verify_url(stamp, lambda text: check_revision(text, revision))
+    verify_url(
+        urljoin(PUBLIC_BASE, "index.tracey.json"),
+        lambda text: check_index(text, revision),
+    )
     for path in DESTINATIONS:
         url = PUBLIC_BASE if path == "index.html" else urljoin(PUBLIC_BASE, path)
         verify_url(url, lambda text, path=path: check_page(path, text))

@@ -31,6 +31,8 @@ jobs:
           .venv/bin/sphinx-build -M html docs docs/_build -W --keep-going
           .venv/bin/sphinx-build -M tracey docs docs/_build -W --keep-going
           .venv/bin/python tools/check_model.py docs/_build/tracey/index.tracey.json
+          .venv/bin/python tools/check_model.py docs/_build/html/index.tracey.json
+          .venv/bin/python -m sphinx_tracey.cli validate docs/_build/html/index.tracey.json
           .venv/bin/python -m unittest discover -s tests
           .venv/bin/python tools/check_destinations.py --directory docs/_build/html
       - name: Install vector and PDF toolchain
@@ -42,6 +44,7 @@ jobs:
         run: |
           .venv/bin/sphinx-build -M latexpdf docs docs/_build -W --keep-going
           test -s docs/_build/latex/engineering-handbook.pdf
+          .venv/bin/python tools/check_model.py docs/_build/latex/index.tracey.json
           if grep -F -e 'Overfull \vbox' -e 'Overfull \hbox' docs/_build/latex/engineering-handbook.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
@@ -50,6 +53,7 @@ jobs:
             docs/_build/html
             docs/_build/tracey
             docs/_build/latex/engineering-handbook.pdf
+            docs/_build/latex/index.tracey.json
 
       - name: Stamp the verified source revision
         run: |

@@ -105,4 +105,4 @@ urllib3==2.8.1
 # install after uv sync --locked, without changing the locked runtime dependencies.
 sphinx-filetree @ git+https://github.com/hermesbaby/sphinx-filetree.git@4d689911b813f294bb9197109faeaca68000cb23
 
-sphinx-tracey @ git+https://github.com/hermesbaby/sphinx-tracey.git@476ae16e9347bd703636d72da7f032bb7a6387b6
+sphinx-tracey @ git+https://github.com/hermesbaby/sphinx-tracey.git@bf49384f9639cc9187f90d29620946df80eea6db
