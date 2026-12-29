@@ -6,6 +6,7 @@ The engineering documentation serves human readers first, including readers whos
 
 The following sources inform the writing conventions. Their adoption is selective and does not establish conformance to the publications.
 
+- [ISO 24495-1:2023, Plain language](https://www.iso.org/standard/78907.html) is the primary editorial reference for clear, reader-oriented engineering documentation. It complements, rather than replaces, discipline-specific guidance on requirements, architecture and other engineering work products.
 - [ISO/IEC/IEEE 29148:2018](https://www.iso.org/standard/72089.html) provides the requirements-engineering context and the basis for well-formed requirements.
 - [INCOSE Guide to Writing Requirements, version 4 (2023), summary sheet](https://www.incose.org/docs/default-source/working-groups/requirements-wg/guidetowritingrequirements/incose_rwg_gtwr_v4_summary_sheet.pdf) provides practical guidance on necessary, appropriate, unambiguous, complete, singular, feasible, verifiable, correct and conforming requirements.
 - [ISO/IEC Directives, Part 2, clause 7](https://www.iec.ch/standards-development/isoiec-directives-part-2) provides the convention for differentiating obligations, recommendations, permissions and capabilities.
@@ -49,6 +50,47 @@ Use the same modal meaning consistently. Do not silently convert an obligation t
 - Requirements should be independently understandable and verifiable. Prefer singular requirements for new specifications; use separate statements within an existing item when this improves readability without changing scope. Do not split or merge existing identified items as a purely editorial operation.
 - Keep normative text, rationale, examples, planned behavior and observed evidence distinguishable. An illustrative example is not an additional requirement or verification result.
 - Treat readability targets as guidance, not a mechanical word-count gate. Semantic precision takes precedence over brevity and sentence-length targets.
+
+## Plain language in engineering documentation
+
+ISO 24495-1:2023 provides a language-independent approach to communication that takes the reader's purpose, knowledge and context into account. Plain language is not a controlled vocabulary or a requirement to simplify technical concepts for a general audience. It preserves the precision and detail qualified readers need. The following application of its four principles is specific to engineering documentation.
+
+| Principle | Application to engineering documentation |
+| --------- | ---------------------------------------- |
+| Relevant | Identify the intended readers, their tasks and the information they need to make engineering decisions. Include necessary constraints, rationale and evidence; omit unrelated or redundant content. |
+| Findable | Organize information around readers' tasks and engineering concepts. Use informative headings, stable identifiers, navigable cross-references, and tables or diagrams when appropriate. |
+| Understandable | Use natural language, consistent technical terms, explicit actors and conditions, and explain unfamiliar concepts at the level appropriate for the audience. Preserve technical precision and normative distinctions. |
+| Usable | Check whether intended readers can apply the information to their tasks, such as implementing a requirement, reviewing a decision, executing a test or operating a product. Use feedback and observable task outcomes to improve the documentation. |
+
+These principles reinforce each other. Readability scores and automated style checks can help identify potential problems, but they cannot establish whether a document is useful or technically correct. Review the rendered document as well as its source; assess usability with representative readers and tasks in proportion to the scope and risk of the change. Where direct reader evaluation is not feasible, record the limitations of alternative review evidence rather than claim equivalent validation.
+
+### Examples
+
+The examples illustrate editorial choices, not new product requirements.
+
+| Document purpose | Less direct formulation | Preferred formulation |
+| ---------------- | ----------------------- | --------------------- |
+| Requirement | The execution of the validation of configuration parameters shall be performed by the system before the initiation of measurement. | The system shall validate the configuration parameters before starting the measurement. |
+| Architecture description | The persistence of measurement data is facilitated through the utilization of a document-oriented database. | The system stores measurement data in a document-oriented database. |
+| Design description | Implement a parser that extracts identifier definitions from Markdown documents. | The parser extracts identifier definitions from Markdown documents. |
+
+The design example assumes that the mechanism is already an agreed design rather than a pending implementation task. The appropriate grammatical form depends on the purpose and approved status of the statement.
+
+### Application by human and AI contributors
+
+The same editorial expectations apply regardless of who writes the documentation. Use the following guidance when writing, reviewing or instructing an AI contributor:
+
+> Apply the plain language principles of ISO 24495-1:2023. Write precise, concise, natural language appropriate to the intended technical audience. Preserve technical meaning, established terminology, normative distinctions, traceability and necessary engineering detail. Organize information so readers can find, understand and use it. Follow the document-specific writing conventions and the meaning-preserving revision procedure.
+
+For a documentation review, consider whether:
+
+- The intended readers and their tasks are identifiable, and the information is relevant to them.
+- Readers can locate the relevant information, including applicable constraints and references.
+- Wording, terminology, structure and illustrations communicate the intended meaning without introducing ambiguity or losing precision.
+- The information supports the intended engineering or user task, with appropriate review or usability evidence.
+- Any editorial rewrite preserves obligations, scope, identifiers and traceability.
+
+ISO 24495-1 is the general editorial reference; ISO/IEC/IEEE 29148 informs requirement quality, the ISO/IEC Directives inform normative forms, and selected ASD-STE100 guidance supports clarity and consistency. The [ISO House Style](https://www.iso.org/ISO-house-style.html) provides additional publicly accessible guidance on applying plain language to technical standards. A claim of conformity to ISO 24495-1 requires a separate scoped assessment against the applicable standard; following this handbook or using the above AI instruction alone does not establish conformity.
 
 ## Meaning-preserving editorial revisions
 
