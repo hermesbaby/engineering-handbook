@@ -140,6 +140,7 @@ jobs:
           d = load(Path("docs/_build/published.json"))
           assert d["purpose"] == "inventory" and d["validity"] == "valid"
           assert d["selection"]["complete"] and not d["selection"].get("externalProjects")
-          assert {a["identity"]["id"] for a in d["items"]} == {"HB-001", "HB-002", "HB-003"}
+          assert {a["identity"]["id"] for a in d["items"]} == {"HB-001", "HB-002", "HB-003", "HB-004"}
           assert os.environ["GITHUB_SHA"] in {v["revisionId"] for v in d["versionControlProvenance"]}
           PYCODE
+

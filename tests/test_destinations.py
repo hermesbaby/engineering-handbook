@@ -33,6 +33,16 @@ class DestinationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_local(root)
 
+    def test_initial_assessment_anchor_case_sensitive(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.fixture(root)
+            method = root / "02-methodology.html"
+            method.write_text(method.read_text(encoding="utf-8").replace("HB-004", "hb-004"),
+                              encoding="utf-8")
+            with self.assertRaises(ValueError):
+                check_local(root)
+
     def test_expected_revision(self):
         revision = "a" * 40
         check_revision(f'{{"revision": "{revision}"}}', revision)
@@ -50,3 +60,4 @@ class DestinationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

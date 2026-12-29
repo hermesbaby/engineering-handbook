@@ -2,6 +2,8 @@
 
 Read the [philosophy](docs/01-philosophy.md), [methodology](docs/02-methodology.md), [standards and assurance](docs/03-standards.md), and [conventions](docs/04-conventions.md). Preserve meaning, normative strength, existing identifiers and reference ownership; review changes independently. Apply project-specific tailoring in the consuming project, not by weakening the common baseline.
 
+Apply the [Initial Assessment and Definition of Ready](docs/02-methodology.md#HB-004) before beginning or resuming work, proportionate to the increment. Follow the [Definition of Done](docs/02-methodology.md#definition-of-done) before integration. Human and AI contributors follow the same obligations.
+
 ## Verification
 
 Use Python 3.12 and uv, install the pinned dependencies and build strict HTML, trace data and PDF. For PDF install Inkscape and the pinned TinyTeX toolchain (see CI). The default build has no inventory access. Only the explicit administrative publication workflow may write the handbook's inventory; consumers must import it read-only.
@@ -21,4 +23,5 @@ Record review and CI evidence before integrating. Do not tag or publish a Tracey
 
 ## Public HTML deployment
 
-Configure the repository's GitHub Pages build source as GitHub Actions once. The normal workflow packages verified HTML and deploys only on the main branch after both HTML and PDF verification. It checks the resulting public URL and actual item anchors, including the three shared engineering identities, and verifies the source revision stamp on the public site. The inventory publisher writes its independent orphan branch; the Pages job does not write an inventory. Every main push and manual Documentation workflow dispatch on main must deploy and verify the site; a disabled or misconfigured Pages source is a deployment failure. The inventory branch is already initialized, and normal publication never initializes a missing branch.
+Configure the repository's GitHub Pages build source as GitHub Actions once. The normal workflow packages verified HTML and deploys only on the main branch after both HTML and PDF verification. It checks the resulting public URL and actual item anchors, including all four shared engineering identities, and verifies the source revision stamp on the public site. The inventory publisher writes its independent orphan branch; the Pages job does not write an inventory. Every main push and manual Documentation workflow dispatch on main must deploy and verify the site; a disabled or misconfigured Pages source is a deployment failure. The inventory branch is already initialized, and normal publication never initializes a missing branch.
+

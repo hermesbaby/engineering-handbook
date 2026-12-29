@@ -1,6 +1,6 @@
 # Development methodology
 
-**DR;TL:** Develop specification-driven, test-driven increments. Elicit requirements, elaborate design (including optional risk-driven feasibility experiments), specify tests and user-facing behavior, implement in small TDD cycles, verify and integrate. Correct defects at their source and keep the specification binder consistent. Apply the same methodology to human and AI contributors.
+**DR;TL:** Develop specification-driven, test-driven increments. Establish the current baseline, elicit requirements, elaborate design (including optional risk-driven feasibility experiments), specify tests and user-facing behavior, implement in small TDD cycles, verify and integrate. Correct defects at their source and keep the specification binder consistent. Apply the same methodology to human and AI contributors.
 
 Use [conventions](04-conventions.md) for writing and preserving meaning. Apply the [standards and assurance](03-standards.md) guidance in proportion to project context; planned conformance objectives do not change approved release scope.
 
@@ -9,7 +9,7 @@ Use [conventions](04-conventions.md) for writing and preserving meaning. Apply t
 The preferred progression applies to each coherent development increment, not to the whole product as a one-pass waterfall. Solid arrows show the preferred progression. Dashed arrows show representative feedback paths when discoveries or failures require revisiting an earlier activity.
 
 ```{figure} _figures/development-workflow.drawio.svg
-:alt: Development workflow showing seven stages, an optional feasibility experiment during design, and eight dashed feedback paths.
+:alt: Development workflow showing eight stages, an optional feasibility experiment during design, and eight dashed feedback paths.
 
 Development workflow and feedback paths.
 ```
@@ -18,6 +18,7 @@ The following activities apply proportionately to the scope and risk of the chan
 
 | Activity                    | Expected outcome                                                                                                         |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 0. Initial Assessment       | Establish the current baseline, reconcile evidence, assess readiness and coordinate the next activities.                 |
 | 1. Requirements engineering | Elicit, analyze, refine, agree and specify requirements and acceptance criteria; record the impact on existing ones.     |
 | 2. Software design          | Evaluate architectural consequences; apply SOLID principles and appropriate patterns; resolve significant uncertainties. |
 | 3. Test specification       | Specify positive, negative, boundary and regression scenarios with objective expected outcomes and requirement traces.   |
@@ -26,7 +27,7 @@ The following activities apply proportionately to the scope and risk of the chan
 | 6. Verification             | Run applicable tests and quality checks; inspect results and actual outputs; reconcile specifications and evidence.      |
 | 7. Commit and integrate     | Record coherent increments, keep the default branch buildable and integrate verified changes under the Git workflow.     |
 
-Relevant work products: requirements, design, test specification, user guide, technical feasibility and continuation.
+Relevant work products: initial assessment, requirements, design, test specification, user guide, technical feasibility and continuation.
 
 ### Feedback paths
 
@@ -42,6 +43,48 @@ Relevant work products: requirements, design, test specification, user guide, te
 | F8   | Test specification defect        | Test specification       |
 
 Correct a defect at the level where it originated, not merely where it was discovered. For instance, a failing test that exposes an incorrect requirement returns to requirements engineering via the test specification; it must not be made green by hiding the inconsistency. Revisit all downstream affected work products. Obtain product-owner agreement for altered observable behavior, normative contradictions or scope changes; engineering choices within approved requirements can be resolved by the implementer.
+
+## Initial Assessment ^HB-004
+
+Before beginning or resuming engineering work, contributors establish an understanding of the current project baseline. Repository contents, approved specifications and verified engineering evidence take precedence over recollections, assumptions and historical handover information.
+
+The initial assessment applies equally to human and AI contributors. Its depth is proportional to the scope, complexity and risk of the intended work.
+
+An assessment is performed when a contributor joins a project, a new development session begins, interrupted work resumes, work is handed over, concurrent results are consolidated, or the underlying baseline materially changes. A brief confirmation suffices when the relevant baseline is already known and unchanged; avoid unnecessary repetition and administrative overhead.
+
+Assess the following areas as applicable:
+
+| Assessment area          | Expected outcome                                                                              |
+| ------------------------ | --------------------------------------------------------------------------------------------- |
+| Contributor instructions | Applicable contributor and agent instructions are understood.                                 |
+| Engineering methodology  | Common methodology and project-specific tailoring are understood.                             |
+| Specification baseline   | Relevant requirements, design decisions, interfaces and constraints are known.                |
+| Verification baseline    | Test specifications, verification evidence and applicable acceptance criteria are understood. |
+| Repository state         | Current revisions, branches, pending changes and proposed integrations are known.             |
+| Integration status       | Automated checks, integration failures and deployment status are understood.                  |
+| Outstanding work         | Work packages, review findings, unresolved risks and technical debt are identified.           |
+| Concurrent development   | Changes and active work by other contributors since the last known baseline are identified.   |
+| Consistency              | Documented status is reconciled with implementation and verification evidence.                |
+| Authorization            | Approved scope, decision authority and authorization boundaries are understood.               |
+| Execution plan           | Dependencies, priorities and the next appropriate engineering activities are identified.      |
+
+Distinguish approved intended behavior, actual implemented behavior, actual verification evidence, historical handover information and outstanding discrepancies between these sources. Neither implementation nor specification is silently assumed correct when they disagree. Identify discrepancies and resolve them through the applicable engineering activities, including approval where required. Record consequential findings and decisions in the authoritative project work and evidence records; the assessment need not become a separate permanent document for every session.
+
+Initial Assessment prepares the increment; it does not prescribe a one-pass sequence. Discoveries during subsequent activities may require an updated assessment, coordination or a return to earlier activities.
+
+## Definition of Ready
+
+An increment is ready to begin when, in proportion to its nature and risk:
+
+- [ ] The current baseline is understood.
+- [ ] Applicable engineering obligations are identified.
+- [ ] Intended scope and acceptance expectations are sufficiently understood.
+- [ ] Dependencies and relevant risks are assessed.
+- [ ] Authorization boundaries are understood.
+- [ ] Work is coordinated with other contributors.
+- [ ] Appropriate next engineering activities are identified.
+
+Readiness is an entry condition, not an assertion that requirements engineering, design or test specification are complete. An increment may begin with an activity that resolves an identified uncertainty. If a necessary authorization or prerequisite is missing, obtain or resolve it before undertaking the affected work. The Definition of Done remains the exit condition for integration; readiness alone does not establish verification or acceptance.
 
 ## Feasibility experiments
 
@@ -112,3 +155,4 @@ This checklist is an impact-based gate, not a requirement to modify unaffected f
 Make small coherent commits for minor steps and use feature branches for major increments. Integrate only after applicable checks pass. Choose a controlled integration workflow for the project phase; a direct-integration development phase may precede a pull-request maintenance phase. The project contributor instructions provide commands, source conventions, lint/format rules and narrow exclusion policy; the project design and release plan specify infrastructure, versioning and release gates. Do not tag or publish without the applicable authorization.
 
 The methodology applies equally to human and AI contributors. Neither may bypass requirements, design or verification merely because implementation is easy to generate.
+

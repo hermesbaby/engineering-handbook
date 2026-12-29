@@ -14,7 +14,7 @@ from urllib.request import urlopen
 PUBLIC_BASE = "https://hermesbaby.github.io/engineering-handbook/"
 DESTINATIONS = {
     "index.html": (),
-    "02-methodology.html": ("HB-001", "HB-002"),
+    "02-methodology.html": ("HB-001", "HB-002", "HB-004"),
     "04-conventions.html": ("HB-003",),
 }
 
@@ -80,6 +80,7 @@ def check_index(text, revision):
         "HB-001",
         "HB-002",
         "HB-003",
+        "HB-004",
     }
     assert {entry["revisionId"] for entry in index["versionControlProvenance"]} == {
         revision
@@ -123,3 +124,4 @@ if __name__ == "__main__":
         if not args.revision:
             parser.error("--public requires --revision")
         check_public(args.public, args.revision)
+
