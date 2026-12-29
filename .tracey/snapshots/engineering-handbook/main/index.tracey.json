@@ -28,6 +28,15 @@
       },
       "language": "en",
       "uri": "https://hermesbaby.github.io/engineering-handbook/04-conventions.html#HB-003"
+    },
+    {
+      "builder": "html",
+      "item": {
+        "id": "HB-004",
+        "project": "engineering-handbook"
+      },
+      "language": "en",
+      "uri": "https://hermesbaby.github.io/engineering-handbook/02-methodology.html#HB-004"
     }
   ],
   "diagnostics": [],
@@ -43,7 +52,7 @@
         "kind": "range",
         "region": {
           "byteLength": 7,
-          "byteOffset": 680,
+          "byteOffset": 712,
           "endColumn": 32,
           "endLine": 7,
           "startColumn": 25,
@@ -52,16 +61,16 @@
         "source": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593"
       },
       "scope": {
-        "contentSha256": "436ff8e3422163007b7f4ef8ba780af7e9208e80e8cb87e269f3406532bdfbf8",
+        "contentSha256": "a9ab2aaa23c374aba8f8702b049b23d1e753e4b7c144f3599a0984f3dc701b10",
         "fragments": [
           {
             "location": {
               "kind": "range",
               "region": {
-                "byteLength": 3486,
-                "byteOffset": 656,
+                "byteLength": 3661,
+                "byteOffset": 688,
                 "endColumn": 512,
-                "endLine": 44,
+                "endLine": 45,
                 "startColumn": 1,
                 "startLine": 7
               },
@@ -83,11 +92,11 @@
         "kind": "range",
         "region": {
           "byteLength": 7,
-          "byteOffset": 6713,
+          "byteOffset": 11162,
           "endColumn": 46,
-          "endLine": 63,
+          "endLine": 106,
           "startColumn": 39,
-          "startLine": 63
+          "startLine": 106
         },
         "source": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593"
       },
@@ -99,11 +108,11 @@
               "kind": "range",
               "region": {
                 "byteLength": 641,
-                "byteOffset": 6675,
+                "byteOffset": 11124,
                 "endColumn": 595,
-                "endLine": 65,
+                "endLine": 108,
                 "startColumn": 1,
-                "startLine": 63
+                "startLine": 106
               },
               "source": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593"
             }
@@ -152,6 +161,46 @@
         "kind": "section",
         "status": "exact"
       }
+    },
+    {
+      "document": "02-methodology",
+      "identity": {
+        "id": "HB-004",
+        "project": "engineering-handbook"
+      },
+      "marker": {
+        "kind": "range",
+        "region": {
+          "byteLength": 7,
+          "byteOffset": 4373,
+          "endColumn": 30,
+          "endLine": 47,
+          "startColumn": 23,
+          "startLine": 47
+        },
+        "source": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593"
+      },
+      "scope": {
+        "contentSha256": "8dfa66d951ed8823f8580b2f67ef648d58ebf6ab10a175917ceb56d6eb84d24f",
+        "fragments": [
+          {
+            "location": {
+              "kind": "range",
+              "region": {
+                "byteLength": 3298,
+                "byteOffset": 4351,
+                "endColumn": 210,
+                "endLine": 73,
+                "startColumn": 1,
+                "startLine": 47
+              },
+              "source": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593"
+            }
+          }
+        ],
+        "kind": "section",
+        "status": "exact"
+      }
     }
   ],
   "occurrences": [],
@@ -183,10 +232,10 @@
       "uri": "docs/04-conventions.md"
     },
     {
-      "byteLength": 29538,
+      "byteLength": 37546,
       "id": "source-68613d48011f208613fd60cf90959ddb2fc2257aeea489f14e903eb886da257d",
       "repository": "repo-1",
-      "sha256": "f3640a2b5d78857bc0e9eab31565cf53bc042e848a413b9fcb5d6a5f0681d257",
+      "sha256": "e6afa772f6051449cc5e21cbf6f348556f5fc4ece3cc20872df4f76596fc419e",
       "state": "committed",
       "uri": "docs/_figures/development-workflow.drawio.svg"
     },
@@ -247,11 +296,11 @@
       "uri": "docs/_figures/standards-framework.svg"
     },
     {
-      "byteLength": 13308,
+      "byteLength": 17758,
       "encoding": "utf-8",
       "id": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593",
       "repository": "repo-1",
-      "sha256": "65b541d0ca3ba2872a947009d1241f9576c2025b804512cb54eb6d91a5e5e6d9",
+      "sha256": "275b11f6a598d488debe7278357317eeff500230f7f3e94193a3e05feb1e541a",
       "state": "committed",
       "uri": "docs/02-methodology.md"
     },
@@ -278,7 +327,7 @@
       "branch": "main",
       "id": "repo-1",
       "repositoryUri": "https://github.com/hermesbaby/engineering-handbook",
-      "revisionId": "075d5f5f5f777890ba5509e6b7c44b8197bb41f2"
+      "revisionId": "16e9ccbf4aab952bb6fcb5d0f2ff7b08698d6d06"
     }
   ]
 }
