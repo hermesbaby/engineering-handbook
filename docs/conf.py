@@ -18,6 +18,13 @@ myst_enable_extensions = ["deflist"]
 # HermesBaby HTML presentation; keep the project-specific Sphinx/PDF setup.
 html_theme = "sphinx_material"
 html_title = "HermesBaby Engineering Handbook"
+# Reference the unmodified organization mark at its immutable central source.
+html_logo = (
+    "https://raw.githubusercontent.com/hermesbaby/.github/"
+    "7970ed08663f67b9431c232e7ff73340747ffdcb/"
+    "branding/hermesbaby-favicon.svg"
+)
+html_favicon = html_logo
 html_static_path = ["_theme/static"]
 html_css_files = ["custom.css"]
 templates_path = ["_theme/templates"]
