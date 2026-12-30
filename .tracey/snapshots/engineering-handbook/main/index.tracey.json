@@ -61,7 +61,7 @@
         "source": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593"
       },
       "scope": {
-        "contentSha256": "a9ab2aaa23c374aba8f8702b049b23d1e753e4b7c144f3599a0984f3dc701b10",
+        "contentSha256": "fd0afd1b89aed184e07e4f00ae50772f3481f4545f45cb6ed2950578f682c41f",
         "fragments": [
           {
             "location": {
@@ -181,7 +181,7 @@
         "source": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593"
       },
       "scope": {
-        "contentSha256": "8dfa66d951ed8823f8580b2f67ef648d58ebf6ab10a175917ceb56d6eb84d24f",
+        "contentSha256": "4e1f41f13df6dbbe01161bc3b3bfde1606a1fc181b3b89212055490bd3a7ea32",
         "fragments": [
           {
             "location": {
@@ -227,7 +227,7 @@
       "encoding": "utf-8",
       "id": "source-193a93796a2ff258082ab6503eb910146a1e80406d16f09c725092b266e58894",
       "repository": "repo-1",
-      "sha256": "e035b86ff42e256cca680767ee8335f0853b7249078f7f9d885ed982ff6ee123",
+      "sha256": "e2506c620fdb110d9f26a76030ab4799f67a6717322eb203a1b8bbe86e1c017d",
       "state": "committed",
       "uri": "docs/04-conventions.md"
     },
@@ -300,7 +300,7 @@
       "encoding": "utf-8",
       "id": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593",
       "repository": "repo-1",
-      "sha256": "275b11f6a598d488debe7278357317eeff500230f7f3e94193a3e05feb1e541a",
+      "sha256": "9040300440aa77eb844d650706d87a4f8ce9587a7ceb6962204e3e1abc0f63c7",
       "state": "committed",
       "uri": "docs/02-methodology.md"
     },
@@ -327,7 +327,7 @@
       "branch": "main",
       "id": "repo-1",
       "repositoryUri": "https://github.com/hermesbaby/engineering-handbook",
-      "revisionId": "76811bea9a9a4671e7a83fe64ab81204d2d2e041"
+      "revisionId": "faabea7842760d2707b1067a21f7514612d8a704"
     }
   ]
 }
