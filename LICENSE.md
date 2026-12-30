@@ -4,6 +4,7 @@ Copyright (c) 2026 Alexander Mann-Wahrenberg and contributors.
 
 - All original handbook documentation under `docs/` (Markdown and editable illustrations), and non-code prose in this repository, are licensed under [CC BY-SA 4.0 International](LICENSES/CC-BY-SA-4.0.txt).
 - Executable code, scripts, tests and build configuration (including `docs/conf.py`, `tools/` and `.github/`) are licensed under [MIT](LICENSES/MIT.txt). Identifiable executable examples intended for reuse are MIT; surrounding prose and diagram descriptions are documentation, not executable examples.
+- The project logos embedded in `docs/_figures/dogfooding.svg` are excluded from CC BY-SA 4.0 and retain their own license terms.
 - Third-party materials retain their own terms. External standards and source references are linked, not reproduced. The license text files retain their own terms.
 
 ## Source and changes
