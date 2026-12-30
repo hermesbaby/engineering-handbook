@@ -16,7 +16,7 @@ The following sources inform the writing conventions. Their adoption is selectiv
 ## Language by document purpose
 
 | Content                           | Preferred formulation                                                                                     |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| :-------------------------------- | :-------------------------------------------------------------------------------------------------------- |
 | Stakeholder needs                 | Declarative statements describing what stakeholders need and why.                                         |
 | Normative software requirements   | Explicit subject, normative verb, required behavior or property, and applicable conditions and limits.    |
 | Architecture and design           | Declarative present tense describing components, responsibilities, interfaces and mechanisms.             |
@@ -31,7 +31,7 @@ A requirement normally follows the pattern: subject + shall (or shall not) + beh
 ## Normative language
 
 | Form      | Meaning                                                      |
-| --------- | ------------------------------------------------------------ |
+| :-------- | :----------------------------------------------------------- |
 | shall     | An obligation imposed by the specification.                  |
 | shall not | A prohibition imposed by the specification.                  |
 | should    | A recommendation, not a mandatory requirement.               |
@@ -56,7 +56,7 @@ Use the same modal meaning consistently. Do not silently convert an obligation t
 ISO 24495-1:2023 provides a language-independent approach to communication that takes the reader's purpose, knowledge and context into account. Plain language is not a controlled vocabulary or a requirement to simplify technical concepts for a general audience. It preserves the precision and detail qualified readers need. The following application of its four principles is specific to engineering documentation.
 
 | Principle | Application to engineering documentation |
-| --------- | ---------------------------------------- |
+| :-------- | :--------------------------------------- |
 | Relevant | Identify the intended readers, their tasks and the information they need to make engineering decisions. Include necessary constraints, rationale and evidence; omit unrelated or redundant content. |
 | Findable | Organize information around readers' tasks and engineering concepts. Use informative headings, stable identifiers, navigable cross-references, and tables or diagrams when appropriate. |
 | Understandable | Use natural language, consistent technical terms, explicit actors and conditions, and explain unfamiliar concepts at the level appropriate for the audience. Preserve technical precision and normative distinctions. |
@@ -69,7 +69,7 @@ These principles reinforce each other. Readability scores and automated style ch
 The examples illustrate editorial choices, not new product requirements.
 
 | Document purpose | Less direct formulation | Preferred formulation |
-| ---------------- | ----------------------- | --------------------- |
+| :--------------- | :---------------------- | :-------------------- |
 | Requirement | The execution of the validation of configuration parameters shall be performed by the system before the initiation of measurement. | The system shall validate the configuration parameters before starting the measurement. |
 | Architecture description | The persistence of measurement data is facilitated through the utilization of a document-oriented database. | The system stores measurement data in a document-oriented database. |
 | Design description | Implement a parser that extracts identifier definitions from Markdown documents. | The parser extracts identifier definitions from Markdown documents. |

@@ -17,7 +17,7 @@ Development workflow and feedback paths.
 The following activities apply proportionately to the scope and risk of the change. Assess the impact on every relevant work product; do not make gratuitous document changes.
 
 | Activity                    | Expected outcome                                                                                                         |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| :-------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
 | 0. Initial Assessment       | Establish the current baseline, reconcile evidence, assess readiness and coordinate the next activities.                 |
 | 1. Requirements engineering | Elicit, analyze, refine, agree and specify requirements and acceptance criteria; record the impact on existing ones.     |
 | 2. Software design          | Evaluate architectural consequences; apply SOLID principles and appropriate patterns; resolve significant uncertainties. |
@@ -32,7 +32,7 @@ Relevant work products: initial assessment, requirements, design, test specifica
 ### Feedback paths
 
 | Path | Discovery                        | Return to                |
-| ---- | -------------------------------- | ------------------------ |
+| :--- | :------------------------------- | :----------------------- |
 | F1   | Hypothesis not confirmed         | Software design          |
 | F2   | Requirement conflict             | Requirements engineering |
 | F3   | Untestable requirement           | Requirements engineering |
@@ -55,7 +55,7 @@ An assessment is performed when a contributor joins a project, a new development
 Assess the following areas as applicable:
 
 | Assessment area          | Expected outcome                                                                              |
-| ------------------------ | --------------------------------------------------------------------------------------------- |
+| :----------------------- | :-------------------------------------------------------------------------------------------- |
 | Contributor instructions | Applicable contributor and agent instructions are understood.                                 |
 | Engineering methodology  | Common methodology and project-specific tailoring are understood.                             |
 | Specification baseline   | Relevant requirements, design decisions, interfaces and constraints are known.                |
