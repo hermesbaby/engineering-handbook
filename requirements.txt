@@ -106,3 +106,13 @@ urllib3==2.8.1
 sphinx-filetree @ git+https://github.com/hermesbaby/sphinx-filetree.git@4d689911b813f294bb9197109faeaca68000cb23
 
 sphinx-tracey @ git+https://github.com/hermesbaby/sphinx-tracey.git@bf49384f9639cc9187f90d29620946df80eea6db
+
+# HermesBaby documentation theme and its additional dependencies, pinned.
+beautifulsoup4==4.15.0
+css-html-js-minify==2.5.5
+lxml==6.2.1
+python-slugify==10.0.1
+soupsieve==4.1.6
+sphinx-material==0.0.36
+text-unidecode==1.3
+unidecode==1.4.0
