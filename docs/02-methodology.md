@@ -107,6 +107,13 @@ Record experiments and evidence in the project's technical feasibility records, 
 
 When a product can be used for its own development or realistic engineering work, exercise new or materially changed functionality in that workflow and verify actual observable results. A syntax sample alone is not a live invocation. Independent positive, negative, boundary and regression fixtures remain necessary: dogfooding can reproduce the same defect as the implementation. Keep copyable tutorials and reference examples executable where appropriate; compare documented inputs and independent expected outcomes in disposable projects, and distinguish planned from implemented capability.
 
+```{figure} _figures/dogfooding.svg
+:alt: A dog in a chef's hat critically tastes dog food from his own bowl. A typewriter beside him holds his notes, "Great crunch. Too salty. Fix it!" Two customer dogs wait at a hatch with the sign "We open when the chef's bowl is empty."
+:width: 75%
+
+Taste it yourself, note what is wrong, and fix it before you serve it.
+```
+
 ## From quality objective to evidence
 
 Product quality is an explicit engineering concern, not a by-product of passing tests. The ISO/IEC 25010:2023 product quality model identifies functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, flexibility and safety. Assess each characteristic for relevance to the product and intended use; document project-specific priorities, measurable objectives and evidence rather than treating those choices as standardized ratings.
