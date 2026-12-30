@@ -101,16 +101,16 @@
         "source": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593"
       },
       "scope": {
-        "contentSha256": "4dd0674539271d0fef13210414bd89a6905aa3bb1d867b4dc4e0087fdfc0fb57",
+        "contentSha256": "eb9586c063d40d792e40bfeaa0c8b7527729de64a696dcac32a82c574686ce9d",
         "fragments": [
           {
             "location": {
               "kind": "range",
               "region": {
-                "byteLength": 641,
+                "byteLength": 1005,
                 "byteOffset": 11124,
-                "endColumn": 595,
-                "endLine": 108,
+                "endColumn": 4,
+                "endLine": 115,
                 "startColumn": 1,
                 "startLine": 106
               },
@@ -232,6 +232,14 @@
       "uri": "docs/04-conventions.md"
     },
     {
+      "byteLength": 147740,
+      "id": "source-370093f92b5aa46fa37e285f5c90871a0102eb5c9ddfca29c373414ba19a94d7",
+      "repository": "repo-1",
+      "sha256": "39f795965ba2c50c058bb09c8b65ca9f6c1ff8e901aa5287c63cec515a49d65d",
+      "state": "committed",
+      "uri": "docs/_figures/dogfooding.svg"
+    },
+    {
       "byteLength": 37546,
       "id": "source-68613d48011f208613fd60cf90959ddb2fc2257aeea489f14e903eb886da257d",
       "repository": "repo-1",
@@ -296,11 +304,11 @@
       "uri": "docs/_figures/standards-framework.svg"
     },
     {
-      "byteLength": 17758,
+      "byteLength": 18122,
       "encoding": "utf-8",
       "id": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593",
       "repository": "repo-1",
-      "sha256": "9040300440aa77eb844d650706d87a4f8ce9587a7ceb6962204e3e1abc0f63c7",
+      "sha256": "f519945a5d0048deeaeb22b756cd7efd66556c7e84cb4102766921631fbe6950",
       "state": "committed",
       "uri": "docs/02-methodology.md"
     },
@@ -327,7 +335,7 @@
       "branch": "main",
       "id": "repo-1",
       "repositoryUri": "https://github.com/hermesbaby/engineering-handbook",
-      "revisionId": "71cc40f3a2bc2b3b8c86c8128ac2a8561ce052ea"
+      "revisionId": "995d9841f640bc624942394b8dd21ac568421fd1"
     }
   ]
 }
