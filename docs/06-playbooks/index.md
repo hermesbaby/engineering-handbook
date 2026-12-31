@@ -27,6 +27,11 @@ This checklist collects questions that need human judgment and are therefore not
 - [ ] Is status derived by a tool instead of maintained by hand?
 - [ ] Is remaining work recorded in an issue, and are small related tasks bundled?
 
+**Binder structure and workflow** ([guidance](../04-conventions.md#recommended-specification-binder))
+
+- [ ] Can contributors find the authoritative work products that the affected workflow activities consult or change, without duplicating engineering knowledge?
+- [ ] Do discoveries or inconsistencies in those work products lead back to the appropriate engineering activity and its affected downstream work products, rather than only to editorial or implementation changes?
+
 ## Verification and release
 
 Trigger: a gate or candidate release. Identify the exact candidate revision, supported configurations, applicable requirements, scenarios and risks. Execute independent positive, negative, boundary, regression, actual-output, integration and quality checks appropriate to scope. Include installation or distribution checks where applicable. Record actual results, failures, environment, immutable artifact identity and review dispositions; do not silently waive a check or present unavailable evidence as passing. Integration and release acceptance are separate decisions. Release only with the applicable approval; retain reproducible versioned evidence, residual limitations and provenance.

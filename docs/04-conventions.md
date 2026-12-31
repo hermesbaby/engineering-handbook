@@ -79,6 +79,66 @@ Keep the effort for tracking small:
 
 The [reviewer's checklist](06-playbooks/index.md#reviewers-checklist) contains the corresponding questions.
 
+(recommended-specification-binder)=
+
+## Recommended specification binder structure
+
+**Organize engineering knowledge by its purpose, not by the chronological order in which it was created.** The binder is the enduring, version-controlled engineering memory of a product. The [development workflow](02-methodology.md#HB-001) describes how contributors establish, change and verify that knowledge in each increment. The structure and the workflow complement each other: the workflow identifies the information to consult or update; the binder makes that information discoverable and helps identify which engineering activity to revisit when a discrepancy is found.
+
+The following reference structure is adapted from [sphinx-tracey's specification binder](https://github.com/hermesbaby/sphinx-tracey/blob/9ac0e51934bec6683a361b659d604f86f71f7355/docs/index.md). It is a recommendation, not a mandatory directory hierarchy or a claim that every engineering work product is required for every project.
+
+```text
+docs/
+├── index.md
+├── 01-overview/
+├── 02-user-documentation/
+│   ├── 01-user-guide/
+│   ├── 02-engineering-practices/
+│   └── 03-reference/
+├── 03-specification/
+│   ├── 01-stakeholder-requirements/
+│   ├── 02-system-and-software-requirements/
+│   ├── 03-architecture/
+│   ├── 04-detailed-design/
+│   ├── 05-interface-specifications/
+│   └── 06-design-decisions/
+├── 04-verification-and-assurance/
+│   ├── 01-test-specification/
+│   ├── 02-technical-feasibility/
+│   └── 03-verification-evidence/
+├── 05-development-and-maintenance/
+│   ├── 01-engineering-tailoring/
+│   └── 02-maintainer-guide/
+├── 06-evolution/
+└── _figures/
+```
+
+| Section                     | Guiding question                               | Typical contents                                                                                              |
+| :-------------------------- | :--------------------------------------------- | :------------------------------------------------------------------------------------------------------------ |
+| Product overview            | What is the product and why does it exist?     | Purpose, intended use, context, capabilities and value.                                                       |
+| User documentation          | How do I use it?                               | Tutorials, task-oriented guides, examples, limitations and reference information.                             |
+| Product specification       | What is required, how is it designed and why?  | Stakeholders and needs, requirements, architecture, detailed design, interfaces and accepted decisions.       |
+| Verification and assurance  | How do we establish confidence in the product? | Test scenarios, feasibility hypotheses and conclusions, risks and references to version-specific evidence.    |
+| Development and maintenance | How do we develop and maintain it?             | Project-specific tailoring, contribution, build, maintenance and release procedures.                          |
+| Evolution                   | In which direction might the product develop?  | Strategy, candidate capabilities and relevant engineering history, clearly distinguished from approved scope. |
+
+### Rules of thumb
+
+- Start small. An individual Markdown file is sufficient for a topic until its size or complexity justifies subdivision. When splitting it into a directory, provide an `index.md` describing the section and linking to its contents.
+- Use numeric prefixes when a stable reading order is useful. Treat them as navigation, not engineering item identities or process-stage numbers. Preserve identifiers, relationships and meaningful links when moving or subdividing documents.
+- Provide a root index with purpose, scope and reading paths for users, developers, reviewers, auditors and AI contributors. Documents should be findable both through navigation and through traceability.
+- Tailor the structure to the product, audience, applicable obligations, complexity and risk. Systems projects may distinguish system, hardware and software specifications; small software projects may combine architecture and detailed design. Avoid empty placeholder hierarchies.
+- Keep one authoritative location for each engineering item and use references elsewhere. Distinguish requirements, design, user guidance, candidate ideas and verification evidence, even where they share a document.
+- Record project-specific methodology and applicable handbook revision in engineering tailoring; link to the common handbook rather than copy it. Keep progress, dated logs and pending tasks in issues, pull requests or release records as described in [Specifications and progress](#specifications-and-progress). Retain or reference durable, revision-specific evidence as appropriate; a generated summary is not a substitute for the underlying evidence.
+
+### Relationship to the engineering workflow
+
+The [workflow's activity-to-work-product mapping](02-methodology.md#HB-001) provides the forward direction: each activity consults and, when warranted, updates the relevant binder contents or repository records. The binder provides the reverse direction: its contents, explicit trace relationships and review findings direct contributors to the appropriate activity when deficiencies are discovered.
+
+For example, a test scenario without an objectively observable expected result calls for test specification; an ambiguous requirement calls for requirements engineering; an unsupported design assumption calls for design and possibly a feasibility experiment. A failing executable test can reveal any of these deficiencies, not just an implementation defect. Correct the source of the problem according to the workflow feedback paths, then reconcile affected downstream work products.
+
+Do not infer a process dependency or traceability relationship from folder order or containment. The same section can be consulted and refined during several activities; the overview and evolution sections are cross-cutting context rather than additional development stages. Review the consistency of the affected work products in every increment instead of treating completion of a document or directory as a process gate.
+
 ## Plain language in engineering documentation
 
 ISO 24495-1:2023 provides a language-independent approach to communication that takes the reader's purpose, knowledge and context into account. Plain language is not a controlled vocabulary or a requirement to simplify technical concepts for a general audience. It preserves the precision and detail qualified readers need. The following application of its four principles is specific to engineering documentation.
