@@ -61,16 +61,16 @@
         "source": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593"
       },
       "scope": {
-        "contentSha256": "2c2b2d7a7ef50facb9aade3c84fc27f79337049016d8b5998fc57dbe9aa9e7ad",
+        "contentSha256": "c5b7be9343811c3df743c746abd22f168bb6cc00531d50eb46b11b01fd92b430",
         "fragments": [
           {
             "location": {
               "kind": "range",
               "region": {
-                "byteLength": 3686,
+                "byteLength": 5823,
                 "byteOffset": 688,
                 "endColumn": 512,
-                "endLine": 45,
+                "endLine": 49,
                 "startColumn": 1,
                 "startLine": 7
               },
@@ -92,11 +92,11 @@
         "kind": "range",
         "region": {
           "byteLength": 7,
-          "byteOffset": 11187,
+          "byteOffset": 13324,
           "endColumn": 46,
-          "endLine": 106,
+          "endLine": 110,
           "startColumn": 39,
-          "startLine": 106
+          "startLine": 110
         },
         "source": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593"
       },
@@ -108,11 +108,11 @@
               "kind": "range",
               "region": {
                 "byteLength": 1005,
-                "byteOffset": 11149,
+                "byteOffset": 13286,
                 "endColumn": 4,
-                "endLine": 115,
+                "endLine": 119,
                 "startColumn": 1,
-                "startLine": 106
+                "startLine": 110
               },
               "source": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593"
             }
@@ -172,11 +172,11 @@
         "kind": "range",
         "region": {
           "byteLength": 7,
-          "byteOffset": 4398,
+          "byteOffset": 6535,
           "endColumn": 30,
-          "endLine": 47,
+          "endLine": 51,
           "startColumn": 23,
-          "startLine": 47
+          "startLine": 51
         },
         "source": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593"
       },
@@ -188,11 +188,11 @@
               "kind": "range",
               "region": {
                 "byteLength": 3298,
-                "byteOffset": 4376,
+                "byteOffset": 6513,
                 "endColumn": 210,
-                "endLine": 73,
+                "endLine": 77,
                 "startColumn": 1,
-                "startLine": 47
+                "startLine": 51
               },
               "source": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593"
             }
@@ -223,11 +223,11 @@
   },
   "sources": [
     {
-      "byteLength": 19124,
+      "byteLength": 25472,
       "encoding": "utf-8",
       "id": "source-193a93796a2ff258082ab6503eb910146a1e80406d16f09c725092b266e58894",
       "repository": "repo-1",
-      "sha256": "a1def6e60fba785f34ee657e6151b0aa5acfd347f0e095fd4f8cf2d524978a2c",
+      "sha256": "18de4b91686b53607f9e72490138550b1f0824cdd1048750930cbb8bb9a499ed",
       "state": "committed",
       "uri": "docs/04-conventions.md"
     },
@@ -304,19 +304,19 @@
       "uri": "docs/_figures/standards-framework.svg"
     },
     {
-      "byteLength": 18274,
+      "byteLength": 20411,
       "encoding": "utf-8",
       "id": "source-dc149438dbada01dc2e5d384ee1923b8ce05346abf970dbb4ff2284ac642c593",
       "repository": "repo-1",
-      "sha256": "c81ba5f6f572465e43c9c9b57b908ae613b524ef2ba18967e72927233c8030ae",
+      "sha256": "9cedbccd23029c4ae89ec5af158a0da600f255ebb78eb5f2ddb8761ba117d5d7",
       "state": "committed",
       "uri": "docs/02-methodology.md"
     },
     {
-      "byteLength": 3682,
+      "byteLength": 4159,
       "id": "source-e262c3d4255c100f79fbc01f2173351b382cd7c7312ebb1f8326c11f6d446866",
       "repository": "repo-1",
-      "sha256": "bdcd4429a51ad4ab52f465ab9a65a6a2ec09c593e5e866fa7b2c0497b0d21585",
+      "sha256": "a929d45ebe386a9985fde7fa9c7f13e1b3f438a3316f934262cd39d81569a161",
       "state": "committed",
       "uri": "docs/06-playbooks/index.md"
     },
@@ -335,7 +335,7 @@
       "branch": "main",
       "id": "repo-1",
       "repositoryUri": "https://github.com/hermesbaby/engineering-handbook",
-      "revisionId": "319fcc23dd158a1ea4b9640c24cd3ee754a67112"
+      "revisionId": "32a9840a88c8c8cc23193006372206c3aa469a7f"
     }
   ]
 }
