@@ -27,7 +27,7 @@ The following activities apply proportionately to the scope and risk of the chan
 | 6. Verification             | Run applicable tests and quality checks; inspect results and actual outputs; reconcile specifications and evidence.      |
 | 7. Commit and integrate     | Record coherent increments, keep the default branch buildable and integrate verified changes under the Git workflow.     |
 
-Relevant work products: initial assessment, requirements, design, test specification, user guide, technical feasibility and continuation.
+Relevant work products: initial assessment, requirements, design, test specification, user guide, technical feasibility, and the related issues and pull requests.
 
 ### Feedback paths
 
@@ -132,11 +132,13 @@ Apply risk-based review and independent fixtures to high-consequence behavior. R
 
 ## Engineering review and corrective actions
 
-Record independent engineering review findings in the project review register. Each finding has a unique, permanent identifier, reviewed revision, severity, status, affected work package and item references, reproducible evidence, corrective action, and objective closure criteria. Use trace references to requirements, design decisions and scenarios; a finding is not itself a new normative requirement.
+Record independent engineering review findings in the issue tracker of the project, for example with a dedicated label. Each finding has a unique, permanent identifier (the issue number is sufficient), reviewed revision, severity, status, references to the affected items, reproducible evidence, corrective action, and objective closure criteria. Name the affected requirements, design decisions and scenarios by their identifiers; a finding is not itself a new normative requirement.
 
 Severity reflects the consequence: Critical (unacceptable safety, security or integrity impact), High (material violation or unacceptable acceptance risk), Medium (significant but bounded gap), or Low (minor issue). Identify blocking findings explicitly. Status is Open, In progress, Resolved (correction implemented), Verified (closure criteria independently checked), Deferred (approved later disposition), or Rejected (documented reason). Record corrective commits, actual verification results and any approved deferral or rejection. Do not equate Resolved with Verified; retain closed findings and never reuse their identifiers.
 
-Resolve findings in priority and dependency order, using the normal specification-driven and test-driven workflow. A blocking finding prevents acceptance of the affected gate and use of the defective behavior as authoritative evidence. Obtain product-owner agreement for scope changes, deferrals or rejected findings that affect approved obligations. Keep the continuation ledger consistent with the register; the register is the detailed source of individual findings, the ledger the work-package and gate overview.
+Resolve findings in priority and dependency order, using the normal specification-driven and test-driven workflow. A blocking finding prevents acceptance of the affected gate and use of the defective behavior as authoritative evidence. Obtain product-owner agreement for scope changes, deferrals or rejected findings that affect approved obligations. Do not keep a second register in the specification binder; see [specifications and progress](04-conventions.md#specifications-and-progress).
+
+(definition-of-done)=
 
 ## Definition of done
 
@@ -152,7 +154,7 @@ For each development increment, assess and update the impacted work products bef
 - [ ] Requirement-to-test traceability is current and passing evidence is recorded.
 - [ ] Applicable linting, formatting, tests, documentation builds and CI checks pass.
 - [ ] Applicable review findings have recorded dispositions and closure evidence; blocking findings are verified before acceptance.
-- [ ] Continuation checklist reflects actual status, remaining limitations and evidence.
+- [ ] Issues and the pull request reflect actual status, remaining work and evidence. The specification contains no progress information.
 - [ ] Changes are coherently committed and follow the approved Git workflow.
 
 This checklist is an impact-based gate, not a requirement to modify unaffected files. Record justified exceptions and partial progress honestly; do not represent incomplete experimentation as verified production behavior.

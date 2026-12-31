@@ -12,7 +12,20 @@ Trigger: a material unresolved technical uncertainty. Record motivation, hypothe
 
 ## Independent review and correction
 
-Trigger: an increment or gate requiring independent assessment. Provide the exact revision, approved obligations and objective evidence. The reviewer evaluates the requirements, design, implementation, tests, outputs and trace claims independently and records reproducible findings with permanent identifiers, severity, status, corrective action and closure criteria. The implementer corrects defects in priority/dependency order with regression evidence; a blocking finding prevents acceptance until independently verified. Obtain explicit owner disposition for deferral or rejection affecting approved obligations. Keep closed findings and update the continuation ledger.
+Trigger: an increment or gate requiring independent assessment. Provide the exact revision, approved obligations and objective evidence. The reviewer evaluates the requirements, design, implementation, tests, outputs and trace claims independently and records reproducible findings with permanent identifiers, severity, status, corrective action and closure criteria. The implementer corrects defects in priority/dependency order with regression evidence; a blocking finding prevents acceptance until independently verified. Obtain explicit owner disposition for deferral or rejection affecting approved obligations. Keep closed findings. Use the reviewer's checklist below.
+
+(reviewers-checklist)=
+
+## Reviewer's checklist
+
+This checklist collects questions that need human judgment and are therefore not automated. It complements the [Definition of Done](../02-methodology.md#definition-of-done). Extend it when a review shows a recurring problem.
+
+**Specifications and progress** ([rules](../04-conventions.md#specifications-and-progress))
+
+- [ ] Does every changed statement in the specification stay true when the planned work is done? Look for words such as "not yet", "pending", "planned" or "remains open".
+- [ ] Is the specification free of work packages, gates, dates of completion and dated log entries?
+- [ ] Is status derived by a tool instead of maintained by hand?
+- [ ] Is remaining work recorded in an issue, and are small related tasks bundled?
 
 ## Verification and release
 
