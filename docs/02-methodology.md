@@ -16,18 +16,22 @@ Development workflow and feedback paths.
 
 The following activities apply proportionately to the scope and risk of the change. Assess the impact on every relevant work product; do not make gratuitous document changes.
 
-| Activity                    | Expected outcome                                                                                                         |
-| :-------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
-| 0. Initial Assessment       | Establish the current baseline, reconcile evidence, assess readiness and coordinate the next activities.                 |
-| 1. Requirements engineering | Elicit, analyze, refine, agree and specify requirements and acceptance criteria; record the impact on existing ones.     |
-| 2. Software design          | Evaluate architectural consequences; apply SOLID principles and appropriate patterns; resolve significant uncertainties. |
-| 3. Test specification       | Specify positive, negative, boundary and regression scenarios with objective expected outcomes and requirement traces.   |
-| 4. User guide               | Describe intended user-facing behavior, usage, limitations and examples before implementing it.                          |
-| 5. Implementation           | Evolve executable test code and production code using TDD, the Transformation Priority Premise and refactoring.          |
-| 6. Verification             | Run applicable tests and quality checks; inspect results and actual outputs; reconcile specifications and evidence.      |
-| 7. Commit and integrate     | Record coherent increments, keep the default branch buildable and integrate verified changes under the Git workflow.     |
+| Activity                    | Expected outcome                                                                                                         | Principal binder section or repository record                                                                    |
+| :-------------------------- | :----------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
+| 0. Initial Assessment       | Establish the current baseline, reconcile evidence, assess readiness and coordinate the next activities.                 | All affected binder sections; Git baseline, issues and pull requests.                                            |
+| 1. Requirements engineering | Elicit, analyze, refine, agree and specify requirements and acceptance criteria; record the impact on existing ones.     | 03 Product specification: stakeholders, needs and requirements.                                                  |
+| 2. Software design          | Evaluate architectural consequences; apply SOLID principles and appropriate patterns; resolve significant uncertainties. | 03 Product specification: design, interfaces and decisions; 04 Verification and assurance: optional feasibility. |
+| 3. Test specification       | Specify positive, negative, boundary and regression scenarios with objective expected outcomes and requirement traces.   | 04 Verification and assurance: test specification.                                                               |
+| 4. User guide               | Describe intended user-facing behavior, usage, limitations and examples before implementing it.                          | 02 User documentation: user guide and reference.                                                                 |
+| 5. Implementation           | Evolve executable test code and production code using TDD, the Transformation Priority Premise and refactoring.          | Production and executable test code; affected binder sections as needed.                                         |
+| 6. Verification             | Run applicable tests and quality checks; inspect results and actual outputs; reconcile specifications and evidence.      | 04 Verification and assurance: actual verification evidence; CI records.                                         |
+| 7. Commit and integrate     | Record coherent increments, keep the default branch buildable and integrate verified changes under the Git workflow.     | Git commits, pull request, review and release records as applicable.                                             |
 
 Relevant work products: initial assessment, requirements, design, test specification, user guide, technical feasibility, and the related issues and pull requests.
+
+The [recommended specification binder structure](04-conventions.md#recommended-specification-binder) organizes the enduring information produced and consulted by these activities. The numbers in the last column refer to binder sections, not workflow stages. The mapping is many-to-many and identifies principal destinations rather than exclusive ownership. Consult the overview, maintenance guidance, tailoring and evolution context whenever relevant. Keep executable code and tests in the codebase and transient work status in the issue tracker; link to durable, attributable evidence instead of duplicating it.
+
+The binder also informs the workflow in the reverse direction: a discrepancy in a requirement, interface, test scenario or evidence record identifies which engineering activity to revisit. Explicit traceability helps identify affected work products. The feedback paths below govern corrections; the folder layout does not determine the sequence of engineering activities.
 
 ### Feedback paths
 
