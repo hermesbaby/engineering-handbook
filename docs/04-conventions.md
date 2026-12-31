@@ -113,14 +113,14 @@ docs/
 └── _figures/
 ```
 
-| Section                      | Guiding question                                      | Typical contents                                                                                         |
-| :--------------------------- | :---------------------------------------------------- | :------------------------------------------------------------------------------------------------------- |
-| Product overview             | What is the product and why does it exist?             | Purpose, intended use, context, capabilities and value.                                                  |
-| User documentation           | How do I use it?                                      | Tutorials, task-oriented guides, examples, limitations and reference information.                        |
-| Product specification        | What is required, how is it designed and why?         | Stakeholders and needs, requirements, architecture, detailed design, interfaces and accepted decisions.   |
-| Verification and assurance   | How do we establish confidence in the product?        | Test scenarios, feasibility hypotheses and conclusions, risks and references to version-specific evidence. |
-| Development and maintenance  | How do we develop and maintain it?                    | Project-specific tailoring, contribution, build, maintenance and release procedures.                      |
-| Evolution                    | In which direction might the product develop?         | Strategy, candidate capabilities and relevant engineering history, clearly distinguished from approved scope. |
+| Section                     | Guiding question                               | Typical contents                                                                                              |
+| :-------------------------- | :--------------------------------------------- | :------------------------------------------------------------------------------------------------------------ |
+| Product overview            | What is the product and why does it exist?     | Purpose, intended use, context, capabilities and value.                                                       |
+| User documentation          | How do I use it?                               | Tutorials, task-oriented guides, examples, limitations and reference information.                             |
+| Product specification       | What is required, how is it designed and why?  | Stakeholders and needs, requirements, architecture, detailed design, interfaces and accepted decisions.       |
+| Verification and assurance  | How do we establish confidence in the product? | Test scenarios, feasibility hypotheses and conclusions, risks and references to version-specific evidence.    |
+| Development and maintenance | How do we develop and maintain it?             | Project-specific tailoring, contribution, build, maintenance and release procedures.                          |
+| Evolution                   | In which direction might the product develop?  | Strategy, candidate capabilities and relevant engineering history, clearly distinguished from approved scope. |
 
 ### Rules of thumb
 
