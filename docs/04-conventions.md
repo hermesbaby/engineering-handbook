@@ -24,9 +24,9 @@ The following sources inform the writing conventions. Their adoption is selectiv
 | Test specification                | Preconditions, inputs, actions and objectively observable expected results; imperative for actions only.  |
 | User guide                        | Descriptive explanations for concepts and behavior; imperative instructions for user tasks.               |
 | Methodology and contributor rules | Clear obligations and direct instructions when addressing contributors.                                   |
-| Continuation and backlog          | Factual evidence and status; direct action statements for pending tasks.                                  |
+| Issues and pull requests          | Factual evidence and status; direct action statements for pending tasks.                                  |
 
-A requirement normally follows the pattern: subject + shall (or shall not) + behavior or property + any conditions, constraints and acceptance criteria. For example, "The tool shall resolve identifiers using case-sensitive exact matching." The architecture describes the agreed design: "The identity registry uses case-sensitive exact matching." Present-tense design descriptions do not assert that a mechanism is already implemented; implementation status remains explicit and separate.
+A requirement normally follows the pattern: subject + shall (or shall not) + behavior or property + any conditions, constraints and acceptance criteria. For example, "The tool shall resolve identifiers using case-sensitive exact matching." The architecture describes the agreed design: "The identity registry uses case-sensitive exact matching." Present-tense design descriptions do not assert that a mechanism is already implemented; implementation status remains separate, in the issue tracker.
 
 ## Normative language
 
@@ -50,6 +50,34 @@ Use the same modal meaning consistently. Do not silently convert an obligation t
 - Requirements should be independently understandable and verifiable. Prefer singular requirements for new specifications; use separate statements within an existing item when this improves readability without changing scope. Do not split or merge existing identified items as a purely editorial operation.
 - Keep normative text, rationale, examples, planned behavior and observed evidence distinguishable. An illustrative example is not an additional requirement or verification result.
 - Treat readability targets as guidance, not a mechanical word-count gate. Semantic precision takes precedence over brevity and sentence-length targets.
+
+(specifications-and-progress)=
+
+## Specifications and progress
+
+A specification binder describes what is true for a revision of the product, and why. Issues and pull requests describe what should change, who does it and how far it is. Three rules of thumb help to keep them apart:
+
+1. **If a sentence becomes wrong only because work progressed, it belongs in an issue.** The product did not change, so the specification should not need a change either.
+2. **If a document only grows by dated entries, it is a log.** Logs belong in issues, pull requests and releases.
+3. **Derived status is fine; status that someone maintains by hand is not.** A coverage view that a tool generates from the trace relationships is always current.
+
+These rules indicate a smell, not an error. Use judgment.
+
+| Statement in a specification                                | Assessment                                                     |
+| :---------------------------------------------------------- | :------------------------------------------------------------- |
+| "The writer switch waits for the acceptance of the reader." | Smell: wrong as soon as the reader is accepted.                |
+| "Automatic discovery: planned."                             | Smell: wrong as soon as the work is done. Plan it in an issue. |
+| "Version 1 of the format is read-only."                     | Fine: changes only when the product changes.                   |
+| "This decision is superseded by a later one."               | Fine: the decision itself changed.                             |
+| A generated list of requirements without a test             | Fine: derived from the current documents.                      |
+
+Keep the effort for tracking small:
+
+- Work that fits in one pull request needs no issue. The pull request is the record.
+- Open an issue if the work outlives one pull request, needs a decision or matters to users.
+- Bundle small related tasks in one issue with a checklist. Give a task its own issue only when it needs its own discussion.
+
+The [reviewer's checklist](06-playbooks/index.md#reviewers-checklist) contains the corresponding questions.
 
 ## Plain language in engineering documentation
 
